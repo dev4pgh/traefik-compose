@@ -1,0 +1,13 @@
+services:
+  web:
+    image: traefik/whoami
+    container_name: app1
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.app1.rule=Host(`${DOMAIN}`)"
+    networks:
+      - traefik-net
+
+networks:
+  traefik-net:
+    external: true
